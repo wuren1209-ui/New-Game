@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>天堂M：聖騎士傳承 (離線完全版)</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<div id="create-screen" class="screen active">
+  <h3 style="text-align:center; color:var(--gold-bright);">天堂M：聖騎士傳承｜角色創建</h3>
+  <div class="class-grid" id="class-grid"></div>
+  <div class="card-box">
+    <div id="cls-title" style="color:var(--gold-bright); font-weight:bold; font-size:15px;"></div>
+    <div id="cls-role" style="color:#ff9ff3; font-size:12px; margin:2px 0;"></div>
+    <div id="cls-desc" style="color:#ccc; font-size:12px; line-height:1.4;"></div>
+  </div>
+  <div class="card-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:12px; color:var(--gold-bright);">初始能力骰子 (總和75 / 單項7~20)</span>
+      <button class="btn-gold" id="btn-reroll">🎲 重新擲骰</button>
+    </div>
+    <div class="dice-grid" id="dice-grid"></div>
+  </div>
+  <div style="display:flex; gap:8px;">
+    <input type="text" id="char-name" value="聖光阿薩斯" style="flex:1; padding:9px; background:#000; border:1px solid var(--gold); color:#fff;">
+    <button class="btn-gold" id="btn-start-game">確認建立角色</button>
+  </div>
+</div>
+
+<div id="game-screen" class="screen">
+  <canvas id="iso-canvas"></canvas>
+
+  <div class="hud-tl">
+    <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--gold-bright); font-weight:bold;">
+      <span id="hud-char-info">Lv.1 聖騎士</span>
+      <span id="hud-karma" style="color:#2ecc71;">正義</span>
+    </div>
+    <div class="bar"><div class="bar-fill-hp" id="hud-hp"></div></div>
+    <div class="bar"><div class="bar-fill-mp" id="hud-mp"></div></div>
+    <div class="bar" id="hud-sh-box"><div class="bar-fill-sh" id="hud-sh"></div></div>
+    <div class="bar" style="height:4px;"><div class="bar-fill-exp" id="hud-exp"></div></div>
+    <div style="font-size:10px; color:#ccc;" id="hud-stat-line"></div>
+  </div>
+
+  <div class="hud-tr">
+    <canvas class="minimap" id="minimap" width="84" height="84"></canvas>
+    <div style="font-size:11px; color:var(--gold-bright); margin-top:2px;" id="hud-coords">說話之島村莊</div>
+    <div style="font-size:10px; color:#f1c40f;" id="hud-currency">💰0 | 💎0</div>
+  </div>
+
+  <div class="hud-left">
+    <div class="quest-tracker" id="quest-tracker" onclick="window.openSystemModal('quest')">📜 點擊查看每日與主線任務</div>
+    <div class="sys-log" id="sys-log"></div>
+  </div>
+
+  <div class="hud-right">
+    <button class="side-btn" id="btn-auto">⚔️ 內掛:關</button>
+    <button class="side-btn" id="btn-pk">💀 PK:和平</button>
+    <button class="side-btn" onclick="window.openSystemModal('gacha')">🃏 變身/娃娃</button>
+    <button class="side-btn" onclick="window.openSystemModal('arena')">🏆 競技場</button>
+    <button class="side-btn" onclick="window.openSystemModal('backup')">💾 備份/GM</button>
+  </div>
+
+  <div class="hud-bottom-wrap">
+    <div class="skill-bar" id="skill-bar"></div>
+    <div class="main-dock">
+      <div class="dock-btn" onclick="window.openSystemModal('status')">角色</div>
+      <div class="dock-btn" onclick="window.openSystemModal('bag')">背包</div>
+      <div class="dock-btn" onclick="window.openSystemModal('skills')">技能</div>
+      <div class="dock-btn" onclick="window.openSystemModal('equip')">裝備</div>
+      <div class="dock-btn" onclick="window.openSystemModal('map')">地圖</div>
+      <div class="dock-btn" onclick="window.openSystemModal('quest')">任務</div>
+      <div class="dock-btn" onclick="window.openSystemModal('shop')">商店</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #443; padding-bottom:6px;">
+      <strong id="modal-title" style="color:var(--gold-bright);">視窗</strong>
+      <button class="btn-gold" style="padding:3px 9px;" id="btn-close-modal">✕</button>
+    </div>
+    <div class="modal-body" id="modal-content"></div>
+  </div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
